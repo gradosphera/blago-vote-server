@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  ton-vote-cache:
+    build: .
+    container_name: ton-vote-cache
+    # Порт 3000 не публикуем наружу — cloudflared подключается к localhost:3000
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - TON_VOTE_DB_PATH=/app/data/ton-vote-db
+      - RELEASE_MODE=${RELEASE_MODE}
+      - TON_CLIENT_V2_ENDPOINT=${TON_CLIENT_V2_ENDPOINT}
+      - TELEGRAM_NOTIF_GROUP_TOKEN=${TELEGRAM_NOTIF_GROUP_TOKEN}
+      - TELEGRAM_NOTIF_GROUP_CHAT_ID=${TELEGRAM_NOTIF_GROUP_CHAT_ID}
+      - ENV_NAME=${ENV_NAME}
+    volumes:
+      - ton-vote-data:/app/data/ton-vote-db
+    restart: unless-stopped
+
+volumes:
+  ton-vote-data:
